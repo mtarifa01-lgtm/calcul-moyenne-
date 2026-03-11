@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcul Moyenne - Business Law</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80') center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 30, 0.72);
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(30, 30, 45, 0.92);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 780px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  h1 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f8f6f0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.8rem;
+  }
+
+  thead tr {
+    background: #e8e4d8;
+  }
+
+  thead th {
+    padding: 0.85rem 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+  }
+
+  thead th:first-child { text-align: left; padding-left: 1.2rem; }
+
+  tbody tr {
+    border-bottom: 1px solid #ddd8cc;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody tr.module-row {
+    background: #ede9dc;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 0.7rem 0.8rem;
+    color: #222;
+    font-size: 0.95rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  td:first-child {
+    text-align: left;
+    padding-left: 1.2rem;
+    font-weight: 500;
+  }
+
+  .coeff-cell { font-weight: 600; color: #333; font-size: 0.9rem; }
+
+  input[type="number"] {
+    width: 72px;
+    padding: 0.4rem 0.5rem;
+    border: 1.5px solid #bbb;
+    border-radius: 5px;
+    background: white;
+    color: #222;
+    font-size: 0.9rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="number"]:focus {
+    border-color: #7090c8;
+    box-shadow: 0 0 0 3px rgba(112,144,200,0.15);
+  }
+
+  .dash { color: #999; font-size: 1.1rem; }
+
+  .result-cell {
+    font-family: 'Courier New', monospace;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #333;
+    min-width: 70px;
+  }
+
+  .result-cell.pass { color: #1a6b30; }
+  .result-cell.fail { color: #8b2020; }
+
+  .credit-cell {
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 50px;
+  }
+  .credit-cell.earned { color: #1a6b30; }
+  .credit-cell.zero { color: #8b2020; }
+
+  .btn-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-calc {
+    background: #e8e4d8;
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-calc:hover { background: #d4cfc0; transform: translateY(-1px); }
+  .btn-calc:active { transform: translateY(0); }
+
+  .btn-reset {
+    background: transparent;
+    color: #aaa;
+    border: 1.5px solid #555;
+    border-radius: 6px;
+    padding: 0.75rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover { background: #333; color: white; border-color: #777; }
+
+  .results-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .res-box {
+    flex: 1;
+    min-width: 160px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .res-box .label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 0.4rem;
+  }
+
+  .res-box .value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .res-box .value.pass { color: #4caf7d; }
+  .res-box .value.fail { color: #e05555; }
+
+  .res-box .sub {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 1.5rem 0.8rem; }
+    h1 { font-size: 1.2rem; }
+    input[type="number"] { width: 58px; }
+    td, thead th { padding: 0.55rem 0.4rem; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Calcul Moyenne - Business Law</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Matière</th>
+        <th>Coef</th>
+        <th>DS</th>
+        <th>Examen</th>
+        <th>Moyenne</th>
+        <th>Crédit</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+
+      <!-- Matières principales -->
+      <tr data-type="main" data-coeff="3" data-credit="6">
+        <td>Sociétés commerciales</td>
+        <td class="coeff-cell">3</td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td class="result-cell" id="moy-0">—</td>
+        <td class="credit-cell" id="cred-0">—</td>
+      </tr>
+
+      <tr data-type="main" data-coeff="3" data-credit="6">
+        <td>Droit bancaire</td>
+        <td class="coeff-cell">3</td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td class="result-cell" id="moy-1">—</td>
+        <td class="credit-cell" id="cred-1">—</td>
+      </tr>
+
+      <tr data-type="main" data-coeff="3" data-credit="6">
+        <td>Droit pénal des affaires</td>
+        <td class="coeff-cell">3</td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td class="result-cell" id="moy-2">—</td>
+        <td class="credit-cell" id="cred-2">—</td>
+      </tr>
+
+      <tr data-type="main" data-coeff="3" data-credit="6">
+        <td>Droit des contrats commerciaux</td>
+        <td class="coeff-cell">3</td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td class="result-cell" id="moy-3">—</td>
+        <td class="credit-cell" id="cred-3">—</td>
+      </tr>
+
+      <!-- Module (Méthodologie + Investissement) -->
+      <tr data-type="module-sub">
+        <td>Méthodologie</td>
+        <td class="coeff-cell" rowspan="2" id="module-coeff-cell" style="vertical-align:middle">2<br><small style="font-weight:400;color:#777">(module)</small></td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td class="dash">-</td>
+        <td class="result-cell" id="moy-4">—</td>
+        <td class="dash">-</td>
+      </tr>
+
+      <tr data-type="module-sub">
+        <td>Investissement</td>
+        <td><input type="number" min="0" max="20" step="0.25" placeholder="" /></td>
+        <td class="dash">-</td>
+        <td class="result-cell" id="moy-5">—</td>
+        <td class="dash">-</td>
+      </tr>
+
+      <!-- Moyenne Module -->
+      <tr class="module-row" data-type="module-avg">
+        <td><strong>Moyenne Module</strong></td>
+        <td class="coeff-cell">2</td>
+        <td class="dash">—</td>
+        <td class="dash">—</td>
+        <td class="result-cell" id="moy-module">—</td>
+        <td class="credit-cell" id="cred-module">—</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="btn-wrapper">
+    <button class="btn-calc" onclick="calculate()">Calculer</button>
+    <button class="btn-reset" onclick="resetAll()">↺ Réinitialiser</button>
+  </div>
+
+  <div class="results-row" id="results-row" style="display:none">
+    <div class="res-box">
+      <div class="label">Moyenne Générale</div>
+      <div class="value" id="res-moy">—</div>
+      <div class="sub">/ 20</div>
+    </div>
+    <div class="res-box">
+      <div class="label">Crédits Acquis</div>
+      <div class="value" id="res-cred">—</div>
+      <div class="sub">/ 30</div>
+    </div>
+    <div class="res-box">
+      <div class="label">Statut</div>
+      <div class="value" id="res-status">—</div>
+      <div class="sub" id="res-status-sub"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fmt(n) {
+    return parseFloat(n.toFixed(2)).toString();
+  }
+
+  function getVal(input) {
+    const v = parseFloat(input.value);
+    return isNaN(v) ? null : v;
+  }
+
+  function calculate() {
+    const rows = document.querySelectorAll('tr[data-type="main"]');
+    let sumMoyCoff = 0, sumCoeff = 0, totalCredits = 0;
+
+    rows.forEach((row, i) => {
+      const inputs = row.querySelectorAll('input');
+      const ds = getVal(inputs[0]);
+      const exam = getVal(inputs[1]);
+      const coeff = parseFloat(row.dataset.coeff);
+      const maxCredit = parseFloat(row.dataset.credit);
+
+      let moy = null;
+      if (ds !== null && exam !== null) moy = ds * 0.30 + exam * 0.70;
+      else if (ds !== null) moy = ds;
+      else if (exam !== null) moy = exam;
+
+      const moyEl = document.getElementById(`moy-${i}`);
+      const credEl = document.getElementById(`cred-${i}`);
+
+      if (moy !== null) {
+        moyEl.textContent = fmt(moy);
+        moyEl.className = `result-cell ${moy >= 10 ? 'pass' : 'fail'}`;
+        const credit = moy >= 10 ? maxCredit : 0;
+        totalCredits += credit;
+        credEl.textContent = credit > 0 ? `+${credit}` : '0';
+        credEl.className = `credit-cell ${credit > 0 ? 'earned' : 'zero'}`;
+        sumMoyCoff += moy * coeff;
+        sumCoeff += coeff;
+      } else {
+        moyEl.textContent = '—';
+        moyEl.className = 'result-cell';
+        credEl.textContent = '—';
+        credEl.className = 'credit-cell';
+      }
+    });
+
+    // Module rows
+    const moduleSubs = document.querySelectorAll('tr[data-type="module-sub"]');
+    let moduleNotes = [];
+
+    moduleSubs.forEach((row, i) => {
+      const input = row.querySelector('input');
+      const note = getVal(input);
+      const moyEl = document.getElementById(`moy-${4 + i}`);
+
+      if (note !== null) {
+        moyEl.textContent = fmt(note);
+        moyEl.className = `result-cell ${note >= 10 ? 'pass' : 'fail'}`;
+        moduleNotes.push(note);
+      } else {
+        moyEl.textContent = '—';
+        moyEl.className = 'result-cell';
+      }
+    });
+
+    // Moyenne module = moyenne des deux notes
+    const moyModuleEl = document.getElementById('moy-module');
+    const credModuleEl = document.getElementById('cred-module');
+
+    if (moduleNotes.length > 0) {
+      const moyMod = moduleNotes.reduce((a, b) => a + b, 0) / moduleNotes.length;
+      moyModuleEl.textContent = fmt(moyMod);
+      moyModuleEl.className = `result-cell ${moyMod >= 10 ? 'pass' : 'fail'}`;
+      const credMod = moyMod >= 10 ? 4 : 0;
+      totalCredits += credMod;
+      credModuleEl.textContent = credMod > 0 ? `+${credMod}` : '0';
+      credModuleEl.className = `credit-cell ${credMod > 0 ? 'earned' : 'zero'}`;
+      sumMoyCoff += moyMod * 2;
+      sumCoeff += 2;
+    } else {
+      moyModuleEl.textContent = '—';
+      credModuleEl.textContent = '—';
+    }
+
+    // Résultats finaux
+    const resRow = document.getElementById('results-row');
+    resRow.style.display = 'flex';
+
+    const moyGen = sumCoeff > 0 ? sumMoyCoff / sumCoeff : null;
+    const moyEl = document.getElementById('res-moy');
+    if (moyGen !== null) {
+      moyEl.textContent = fmt(moyGen);
+      moyEl.className = `value ${moyGen >= 10 ? 'pass' : 'fail'}`;
+    }
+
+    document.getElementById('res-cred').textContent = totalCredits || '—';
+
+    const statusEl = document.getElementById('res-status');
+    const statusSub = document.getElementById('res-status-sub');
+    if (moyGen !== null) {
+      if (moyGen >= 10) {
+        statusEl.textContent = 'Admis';
+        statusEl.className = 'value pass';
+        statusSub.textContent = 'Moyenne suffisante ✓';
+      } else {
+        statusEl.textContent = 'Ajourné';
+        statusEl.className = 'value fail';
+        statusSub.textContent = `Manque : ${fmt(10 - moyGen)} pt(s)`;
+      }
+    }
+
+    resRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetAll() {
+    document.querySelectorAll('input[type="number"]').forEach(i => i.value = '');
+    for (let i = 0; i < 6; i++) {
+      const m = document.getElementById(`moy-${i}`);
+      const c = document.getElementById(`cred-${i}`);
+      if (m) { m.textContent = '—'; m.className = 'result-cell'; }
+      if (c) { c.textContent = '—'; c.className = 'credit-cell'; }
+    }
+    document.getElementById('moy-module').textContent = '—';
+    document.getElementById('cred-module').textContent = '—';
+    document.getElementById('results-row').style.display = 'none';
+  }
+</script>
+</body>
+</html>
